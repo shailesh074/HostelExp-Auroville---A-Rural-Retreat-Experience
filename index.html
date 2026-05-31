@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HostelExp Auroville — Rural Retreat & Mindful Sanctuary</title>
+  
+  <!-- Premium Fonts Import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Cinematic Preloader with Gold Geometric Sacred Circle -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-content">
+      <div class="sacred-geometry">
+        <svg class="geometry-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" class="ring outline"></circle>
+          <circle cx="50" cy="50" r="30" class="ring inner"></circle>
+          <polygon points="50,15 80,68 20,68" class="triangle gold"></polygon>
+          <polygon points="50,85 80,32 20,32" class="triangle gold inverted"></polygon>
+          <circle cx="50" cy="50" r="5" class="dot"></circle>
+        </svg>
+      </div>
+      <h1 class="preloader-title font-serif">HostelExp</h1>
+      <p class="preloader-subtitle font-mono">CREATE OWN RETREAT</p>
+      <div class="preloader-bar">
+        <div class="preloader-progress" id="preloader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Cinematic Ambient Audio (Synth-Tones generated with Web Audio API) -->
+  <button class="sound-toggle-btn" id="sound-toggle" aria-label="Toggle ambient meditation sound">
+    <span class="pulse-ring"></span>
+    <i data-lucide="music-4" class="icon-play"></i>
+    <span class="sound-text font-mono">Meditation Ambient</span>
+  </button>
+
+  <!-- Luxury Nav Bar (Glassmorphic) -->
+  <header class="main-header" id="main-header">
+    <div class="header-container">
+      <a href="#" class="logo-group">
+        <div class="logo-crest">
+          <svg viewBox="0 0 40 40" class="crest-svg">
+            <path d="M20 2 L28 15 L38 20 L28 25 L20 38 L12 25 L2 20 L12 15 Z" fill="none" stroke="var(--gold)" stroke-width="1.5"></path>
+            <circle cx="20" cy="20" r="4" fill="var(--gold)"></circle>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main font-serif">HostelExp</span>
+          <span class="logo-sub font-mono">AUROVILLE</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav font-sans">
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#sanctuaries" class="nav-link">Sanctuaries</a>
+        <a href="#dining" class="nav-link">Dining</a>
+        <a href="#itinerary" class="nav-link">Retreat Planner</a>
+        <a href="#gallery" class="nav-link">Aesthetics</a>
+        <a href="#location" class="nav-link">Destination</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="nav-reserve-btn font-mono" id="trigger-reserve-modal">
+          <span>Reserve Sanctuary</span>
+          <i data-lucide="arrow-right" class="btn-arrow"></i>
+        </button>
+        <button class="mobile-menu-trigger" id="mobile-menu-btn" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="drawer-header">
+      <span class="drawer-title font-serif">HostelExp</span>
+      <button class="drawer-close" id="drawer-close-btn">&times;</button>
+    </div>
+    <div class="drawer-links font-serif">
+      <a href="#experience" class="drawer-link">The Experience</a>
+      <a href="#sanctuaries" class="drawer-link">Our Sanctuaries</a>
+      <a href="#dining" class="drawer-link">Earthy Dinings</a>
+      <a href="#itinerary" class="drawer-link">Interactions</a>
+      <a href="#gallery" class="drawer-link">Captured Beauty</a>
+      <a href="#location" class="drawer-link">The Sacred Map</a>
+    </div>
+    <div class="drawer-footer font-mono">
+      <p>Auroville Road, Pondicherry, India</p>
+      <button class="reserve-drawer-btn" id="drawer-reserve-btn">Reserve Now</button>
+    </div>
+  </div>
+
+  <!-- Hero Section with Cinema Crossfade Canvas & Fluid Motion Overlay -->
+  <section class="hero-section" id="hero">
+    <div class="hero-slideshow">
+      <!-- Img 1 -->
+      <div class="hero-slide active" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828867.jpg?k=8c6d30f5cc6b050695bc374437860390972296a7105998cec419749ab70540a3&o=Property');"></div>
+      <!-- Img 2 -->
+      <div class="hero-slide" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828876.jpg?k=e239e6a1201f7bc3c0f9c6c9e0f1631b01f9cf7beb4889024957706cd99dc695&o=');"></div>
+      <!-- Img 3 -->
+      <div class="hero-slide" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/609578698.jpg?k=78ed9a197f8ae4d4a8014a48650d39e366ec6a7de0bb9283ffdc59c1ac6b2e9f&o=');"></div>
+      <!-- Img 4 -->
+      <div class="hero-slide" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/609578691.jpg?k=0bcb768af8cd614da1753a26203a382bfd59f35fb80880a1031201873fd9586b&o=');"></div>
+      <!-- Img 5 -->
+      <div class="hero-slide" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070223.jpg?k=e0450f47b7d67595a017e631eaa8abc296eb254e3e6f9c0c757794bc65106049&o=');"></div>
+      <!-- Img 6 -->
+      <div class="hero-slide" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070226.jpg?k=c72c9c785a95721faa4694d9145270c1980981d07a13c005ed165bee6973f262&o=');"></div>
+      <!-- Img 7 -->
+      <div class="hero-slide" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/694887796.jpg?k=ed383914311f82a8d704bb998528312784c256a37d65301ba2c988a2d6adf88b&o=');"></div>
+    </div>
+    
+    <div class="hero-filter"></div>
+    
+    <!-- Motion Graphics Element: Animated Floating Path Lines in background -->
+    <div class="motion-grid" id="motion-canvas">
+      <svg class="motion-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path d="M-100,500 C200,200 400,800 1100,500" class="motion-path line-1"></path>
+        <path d="M-100,200 C300,600 700,100 1100,800" class="motion-path line-2"></path>
+      </svg>
+    </div>
+
+    <!-- Hero Central Content -->
+    <div class="hero-content wrapper">
+      <div class="hero-badge font-mono fade-up-init">
+        <span class="badge-dot"></span>
+        <span>A PRIVATE RURAL SANCTUARY</span>
+      </div>
+      
+      <h1 class="hero-heading font-serif fade-up-init">
+        <span>Create</span>
+        <span class="gold-italic">own</span>
+        <span>Retreat.</span>
+      </h1>
+      
+      <p class="hero-desc font-sans fade-up-init">
+        Disconnect from the noise, and align with nature. A boutique eco-experience featuring handcrafted sanctuaries, traditional cuisine, and slow-living meditation.
+      </p>
+
+      <div class="hero-actions fade-up-init">
+        <a href="#sanctuaries" class="btn btn-primary font-mono">
+          <span>Explore Lodges</span>
+          <i data-lucide="compass"></i>
+        </a>
+        <a href="#itinerary" class="btn btn-secondary font-mono">
+          <span>Curate Custom Stay</span>
+          <i data-lucide="sliders"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Vertical Carousel Slide Indicators -->
+    <div class="hero-dot-indicators font-mono">
+      <span class="hero-dot active" data-slide="0">01</span>
+      <span class="hero-dot" data-slide="1">02</span>
+      <span class="hero-dot" data-slide="2">03</span>
+      <span class="hero-dot" data-slide="3">04</span>
+      <span class="hero-dot" data-slide="4">05</span>
+      <span class="hero-dot" data-slide="5">06</span>
+      <span class="hero-dot" data-slide="6">07</span>
+    </div>
+
+    <!-- Scroll Down indicator -->
+    <div class="scroll-indicator font-mono">
+      <span>INTRODUCING INDULGENCE</span>
+      <div class="wheel-icon">
+        <div class="wheel-ball"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: About Experience (Asymmetric Storytelling Layout) -->
+  <section class="about-section scroll-reveal" id="experience">
+    <div class="wrapper grid-2">
+      <div class="about-text-column">
+        <div class="section-tag font-mono">THE SACRED SPACE</div>
+        <h2 class="section-title font-serif">Where the Spirit of <br><span class="gold-italic">Auroville</span> Awakes</h2>
+        
+        <p class="luxury-lead font-serif">
+          "HostelExp is not merely a place to sleep; it is a conscious architecture of silence, warmth, and collective connection."
+        </p>
+        
+        <div class="narrative font-sans">
+          <p>
+            Encircled by Auroville's legendary whispering forests and rich rust-colored earth, HostelExp Auroville serves as a luxurious bridge between traditional Indian heritage and contemporary mindfulness.
+          </p>
+          <p>
+            Designed thoughtfully with an open layout, our property accommodates soul-searching wanderers, yoga lovers, and digital creators looking to draft their chapters in perfect calm. We foster slow living with lush organic gardens, fireside circles, and interactive community spaces.
+          </p>
+        </div>
+
+        <div class="scrolling-signature font-mono">
+          <span>RURAL RETREAT</span> &bull; <span>YOGA SANCTUARY</span> &bull; <span>BISTRO SHALAS</span>
+        </div>
+      </div>
+
+      <div class="about-image-column">
+        <div class="image-reveal-wrapper">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828867.jpg?k=8c6d30f5cc6b050695bc374437860390972296a7105998cec419749ab70540a3&o=Property" alt="HostelExp Auroville Main Villa" class="parallax-img">
+          <div class="gold-image-frame"></div>
+          
+          <!-- Abstract float card overlay -->
+          <div class="about-float-badge font-mono">
+            <span class="num text-gold font-serif">9.8</span>
+            <span class="txt">Nature Trip Rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Property Highlights (Bento-inspired Grid) -->
+  <section class="highlights-section scroll-reveal">
+    <div class="wrapper">
+      <div class="center-header">
+        <div class="section-tag font-mono">CURATED LUXURIES</div>
+        <h2 class="section-title font-serif">Sanctuary Comforts</h2>
+        <p class="section-subtitle font-sans">Every element crafted to nurture your retreat</p>
+      </div>
+
+      <div class="bento-grid">
+        
+        <!-- Bento item 1 (Main feature) -->
+        <div class="bento-item main-item scroll-reveal-child">
+          <div class="bento-bg" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828876.jpg?k=e239e6a1201f7bc3c0f9c6c9e0f1631b01f9cf7beb4889024957706cd99dc695&o=');"></div>
+          <div class="bento-gradient"></div>
+          <div class="bento-content">
+            <span class="bento-num font-mono">01</span>
+            <h3 class="font-serif">Sacred Garden Fires</h3>
+            <p class="font-sans">Our stone-lined outdoor fireplace is the evening hearth of HostelExp. Share stories and stargaze under the clear Tamil Nadu skies.</p>
+          </div>
+        </div>
+
+        <!-- Bento item 2 -->
+        <div class="bento-item icon-item scroll-reveal-child">
+          <div class="icon-header">
+            <div class="highlight-icon">
+              <i data-lucide="flower-2"></i>
+            </div>
+            <span class="bento-num font-mono">02</span>
+          </div>
+          <h3 class="font-serif">Daily Yoga Shalala</h3>
+          <p class="font-sans">Highly rated community yoga classes. Ground your body with therapeutic routines led by local teachers surrounded by rustling canopies.</p>
+        </div>
+
+        <!-- Bento item 3 -->
+        <div class="bento-item icon-item scroll-reveal-child">
+          <div class="icon-header">
+            <div class="highlight-icon">
+              <i data-lucide="chef-hat"></i>
+            </div>
+            <span class="bento-num font-mono">03</span>
+          </div>
+          <h3 class="font-serif">Shared Kitchen</h3>
+          <p class="font-sans">A fully-equipped open kitchen design where guests can brew locally sourced spices, cook natural recipes, and exchange planetary ideals.</p>
+        </div>
+
+        <!-- Bento item 4 -->
+        <div class="bento-item horizontal-item scroll-reveal-child">
+          <div class="bento-bg" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/694887796.jpg?k=ed383914311f82a8d704bb998528312784c256a37d65301ba2c988a2d6adf88b&o=');"></div>
+          <div class="bento-gradient"></div>
+          <div class="bento-content">
+            <span class="bento-num font-mono">04</span>
+            <div class="bento-text-group">
+              <h3 class="font-serif">Romantic Dining Ambience</h3>
+              <p class="font-sans">An exquisite culinary restaurant presenting traditional and modern flavors, beautifully designed with romantic lanterns and expansive garden scenery.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento item 5 (Amenities quick checklist) -->
+        <div class="bento-item spec-item scroll-reveal-child">
+          <span class="bento-num font-mono">05</span>
+          <h3 class="font-serif">Retreat Specs</h3>
+          <ul class="specs-list font-mono">
+            <li><i data-lucide="wifi"></i> <span>Free Ultra-Speed Gym Wifi</span></li>
+            <li><i data-lucide="parking-circle"></i> <span>Private Parking (Free-On-Site)</span></li>
+            <li><i data-lucide="shield-check"></i> <span>24-Hour Welcoming Desk</span></li>
+            <li><i data-lucide="bus-front"></i> <span>Direct Airport Shuttle (9km)</span></li>
+            <li><i data-lucide="coffee"></i> <span>In-Room Tea/Coffee Artisanal Setup</span></li>
+            <li><i data-lucide="snowflake"></i> <span>Non-Smoking Comfort Suites</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Accommodation / Sanctuaries Collection -->
+  <section class="sanctuaries-section scroll-reveal" id="sanctuaries">
+    <div class="wrapper">
+      <div class="center-header">
+        <div class="section-tag font-mono">SACRED SUITES</div>
+        <h2 class="section-title font-serif">Handcrafted Sanctuaries</h2>
+        <p class="section-subtitle font-sans">Choose your space designed for high rest and spiritual revitalization</p>
+      </div>
+
+      <div class="rooms-grid">
+        
+        <!-- Room 1 -->
+        <div class="room-card scroll-reveal-child" data-room-id="private-garden">
+          <div class="room-image-frame">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/609578698.jpg?k=78ed9a197f8ae4d4a8014a48650d39e366ec6a7de0bb9283ffdc59c1ac6b2e9f&o=" alt="The Orchard Garden Suite">
+            <div class="room-price font-mono"><span>₹4,200</span> / night</div>
+          </div>
+          <div class="room-details">
+            <div class="room-meta font-mono">
+              <span>2 GUESTS</span> &bull; <span>PRIVATE ECO-BATH</span>
+            </div>
+            <h3 class="room-title font-serif">The Orchard Garden Sanctuary</h3>
+            <p class="room-short font-sans">
+              A private cottage oasis with direct lawn entries, custom wooden headboards, and a bespoke tea/coffee maker bar. Enjoy pure sunlit mornings.
+            </p>
+            <div class="room-amenities font-mono">
+              <span><i data-lucide="wind"></i> A/C</span>
+              <span><i data-lucide="coffee"></i> Coffee Maker</span>
+              <span><i data-lucide="shield"></i> Safe</span>
+              <span><i data-lucide="flower"></i> Patio</span>
+            </div>
+            <button class="btn btn-outline font-mono select-room-btn" data-room-name="Orchard Garden Sanctuary">
+              <span>Select Room</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Room 2 -->
+        <div class="room-card scroll-reveal-child" data-room-id="rural-chalet">
+          <div class="room-image-frame">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070223.jpg?k=e0450f47b7d67595a017e631eaa8abc296eb254e3e6f9c0c757794bc65106049&o=" alt="The Rural Retreat Loft">
+            <div class="room-price font-mono"><span>₹5,500</span> / night</div>
+          </div>
+          <div class="room-details">
+            <div class="room-meta font-mono">
+              <span>2-3 GUESTS</span> &bull; <span>FOREST VIEW PARAPET</span>
+            </div>
+            <h3 class="room-title font-serif">The Rural Heritage Retreat Loft</h3>
+            <p class="room-short font-sans">
+              An architectural masterwork featuring elevated ceilings, hand-picked local textiles, historic woodwork, and wide sunset views of the Auroville red hills.
+            </p>
+            <div class="room-amenities font-mono">
+              <span><i data-lucide="snowflake"></i> Cool Room</span>
+              <span><i data-lucide="wifi"></i> High WiFi</span>
+              <span><i data-lucide="croissant"></i> Organic Breakfast</span>
+              <span><i data-lucide="trees"></i> Balcony</span>
+            </div>
+            <button class="btn btn-outline font-mono select-room-btn" data-room-name="Rural Heritage Retreat Loft">
+              <span>Select Room</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Room 3 -->
+        <div class="room-card scroll-reveal-child" data-room-id="luxury-dorm">
+          <div class="room-image-frame">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070226.jpg?k=c72c9c785a95721faa4694d9145270c1980981d07a13c005ed165bee6973f262&o=" alt="The Mindful Shared Sanctuary">
+            <div class="room-price font-mono"><span>₹1,500</span> / night</div>
+          </div>
+          <div class="room-details">
+            <div class="room-meta font-mono">
+              <span>SINGLE CRADLE</span> &bull; <span>SHARED MODERN HALL</span>
+            </div>
+            <h3 class="room-title font-serif">Collective Mindfulness Bunk Cradle</h3>
+            <p class="room-short font-sans">
+              Luxury modular community cabins with custom privacy drapes, personal LED reading stems, secure lockers, and a vibrant slow-travel collective aura.
+            </p>
+            <div class="room-amenities font-mono">
+              <span><i data-lucide="lock"></i> Locker</span>
+              <span><i data-lucide="lamp"></i> Reading Spot</span>
+              <span><i data-lucide="plug"></i> USB Port</span>
+              <span><i data-lucide="sparkles"></i> Clean Sheets</span>
+            </div>
+            <button class="btn btn-outline font-mono select-room-btn" data-room-name="Collective Mindfulness Bunk Cradle">
+              <span>Select Room</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Dynamic Interactive Retreat Planner (Awesome Experiential Value) -->
+  <section class="planner-section scroll-reveal" id="itinerary">
+    <div class="wrapper">
+      <div class="grid-2 gap-4">
+        
+        <div class="planner-intro-panel">
+          <div class="section-tag font-mono">PERSONAL EXPEDITOR</div>
+          <h2 class="section-title font-serif">Curate Your Auroville Destiny</h2>
+          <p class="section-lead font-serif">"Tell us how you wish to experience your retreat days. We build a personalized path."</p>
+          
+          <p class="desc font-sans">
+            Choose from the curated wellness activities hosted inside HostelExp or right along our sacred Auroville boundaries. Select your goals to visualize down below your beautifully laid out slow-travel timeline.
+          </p>
+
+          <div class="planner-options font-sans">
+            <h4 class="option-header font-mono">CHOOSE YOUR VIBES:</h4>
+            
+            <label class="vibes-checkbox-container">
+              <input type="checkbox" checked value="yoga" class="vibe-checkbox" id="check-yoga">
+              <span class="custom-checkmark"></span>
+              <div class="vibe-txt">
+                <strong>Align Body & Mind</strong>
+                <span>Morning wellness yoga shala (7:00 AM)</span>
+              </div>
+            </label>
+
+            <label class="vibes-checkbox-container">
+              <input type="checkbox" checked value="dining" class="vibe-checkbox" id="check-dining">
+              <span class="custom-checkmark"></span>
+              <div class="vibe-txt">
+                <strong>Savor Traditional Indian Cuisine</strong>
+                <span>Handcrafted romantic garden dinners and hot teas</span>
+              </div>
+            </label>
+
+            <label class="vibes-checkbox-container">
+              <input type="checkbox" value="fireplace" class="vibe-checkbox" id="check-fireplace">
+              <span class="custom-checkmark"></span>
+              <div class="vibe-txt">
+                <strong>Late-Night Fireplace Meditations</strong>
+                <span>Sacred woodfires and acoustic local music dials</span>
+              </div>
+            </label>
+
+            <label class="vibes-checkbox-container">
+              <input type="checkbox" value="local" class="vibe-checkbox" id="check-local">
+              <span class="custom-checkmark"></span>
+              <div class="vibe-txt">
+                <strong>Unearth Auroville Sacred Landmarks</strong>
+                <span>Sri Aurobindo Ashram, Museum, temple guides</span>
+              </div>
+            </label>
+
+            <label class="vibes-checkbox-container">
+              <input type="checkbox" value="kitchen" class="vibe-checkbox" id="check-kitchen">
+              <span class="custom-checkmark"></span>
+              <div class="vibe-txt">
+                <strong>Shared Cooking Masterclasses</strong>
+                <span>Learn rustic culinary art inside the shared kitchen</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="planner-timeline-panel">
+          <div class="timeline-paper">
+            <div class="timeline-header">
+              <div class="timeline-badge font-mono">CUSTOM ITINERARY</div>
+              <h3 class="font-serif">My Auroville Day Plan</h3>
+              <p class="font-mono" id="itinerary-current-date">A Day in Tranquility</p>
+            </div>
+
+            <!-- Programmatically drawn timeline cards -->
+            <div class="timeline-flow" id="timeline-flow-contents">
+              <!-- JS Injected Content -->
+            </div>
+
+            <div class="timeline-footer">
+              <button class="btn btn-primary font-mono w-full" id="itinerary-share-btn">
+                <span>Save Itinerary to Phone</span>
+                <i data-lucide="share-2"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Dining Experience & Interactive Culinary Menu -->
+  <section class="dining-section scroll-reveal" id="dining">
+    <div class="wrapper">
+      <div class="grid-2 align-center">
+        
+        <div class="dining-images-shala">
+          <div class="shala-collage">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/694887796.jpg?k=ed383914311f82a8d704bb998528312784c256a37d65301ba2c988a2d6adf88b&o=" alt="Traditional Romantic Dining Area" class="shala-img-1">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/609578691.jpg?k=0bcb768af8cd614da1753a26203a382bfd59f35fb80880a1031201873fd9586b&o=" alt="Dusk view patio" class="shala-img-2">
+            <div class="dining-experience-hours font-mono">
+              <span>OPEN TO ALL GUESTS</span>
+              <strong>7:00 AM — 11:30 PM</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dining-text-shala">
+          <div class="section-tag font-mono">THE CULINARY SHRINE</div>
+          <h2 class="section-title font-serif">Fires, Fragrance, <br>& <span class="gold-italic">Traditional Taste</span></h2>
+          <p class="lead-text font-serif">
+            A family-friendly haven with romantic lanterns, high arches, and scenic view vistas.
+          </p>
+          <p class="desc font-sans">
+            Our restaurant integrates rustic charm with refined gastronomy. Relish artisanal brunch, aromatic afternoon teas, or romantic candlelit dinner offerings while looking outward into our organic, verdant gardens. Every plate represents regional treasures crafted from fresh soil harvests.
+          </p>
+
+          <!-- Interactive Culinary Tab Menu -->
+          <div class="culinary-menu-container">
+            <div class="menu-tabs font-mono">
+              <button class="menu-tab-btn active" data-menu-category="brunch">BRUNCH</button>
+              <button class="menu-tab-btn" data-menu-category="dinner">DINNER</button>
+              <button class="menu-tab-btn" data-menu-category="elixirs">RETREAT ELIXIRS</button>
+            </div>
+
+            <div class="menu-items-pane" id="menu-items-pane">
+              <!-- Dynamically switched items via JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Climate & Retreat Vibe Index Widget (High Value Presentation) -->
+  <section class="vibe-index-section scroll-reveal">
+    <div class="wrapper">
+      <div class="vibe-index-card">
+        <div class="vibe-header">
+          <div class="vibe-tag font-mono">ATMOSPHERIC DATA</div>
+          <h3 class="font-serif">The Retreat Vibe Index</h3>
+          <p class="font-sans">Real-time parameters for perfect meditative alignment</p>
+        </div>
+        
+        <div class="vibe-grid font-mono">
+          <div class="vibe-stat">
+            <i data-lucide="thermometer" class="stat-icon pulse-gold"></i>
+            <span class="label">CURRENT TEMPERATURE</span>
+            <span class="value">28°C / 82°F</span>
+            <span class="hint font-sans">Cool coastal sea-breeze sweeping the retreat</span>
+          </div>
+
+          <div class="vibe-stat">
+            <i data-lucide="waves" class="stat-icon"></i>
+            <span class="label">SERENITY MEASURE</span>
+            <span class="value text-gold">98% CALM</span>
+            <span class="hint font-sans">Excellent acoustic silence & peace levels</span>
+          </div>
+
+          <div class="vibe-stat">
+            <i data-lucide="wind" class="stat-icon"></i>
+            <span class="label">AIR ECO-PURITY</span>
+            <span class="value">AQI 14 (PRISTINE)</span>
+            <span class="hint font-sans">Scented beautifully by forest eucalyptus trees</span>
+          </div>
+          
+          <div class="vibe-stat">
+            <i data-lucide="sun-medium" class="stat-icon pulse-sun"></i>
+            <span class="label">MEDITATION EXPEDIENCY</span>
+            <span class="value text-gold">ALIGNMENT OPTIMAL</span>
+            <span class="hint font-sans">Perfect conditions for garden yoga & bonfire chats</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Modern Masonry Gallery Experience with Lightbox -->
+  <section class="gallery-section scroll-reveal" id="gallery">
+    <div class="wrapper">
+      <div class="center-header">
+        <div class="section-tag font-mono">PREMIUM AESTHETICS</div>
+        <h2 class="section-title font-serif">HostelExp Whispers</h2>
+        <p class="section-subtitle font-sans">Real captured vignettes from our boutique sanctuary gardens and suites</p>
+      </div>
+
+      <!-- Luxury Asymmetric Masonry Grid -->
+      <div class="masonry-gallery-grid">
+        
+        <!-- Frame 1 -->
+        <div class="masonry-item item-wide scroll-reveal-child" data-image-url="https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828867.jpg?k=8c6d30f5cc6b050695bc374437860390972296a7105998cec419749ab70540a3&o=Property">
+          <div class="masonry-img-wrapper">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828867.jpg?k=8c6d30f5cc6b050695bc374437860390972296a7105998cec419749ab70540a3&o=Property" alt="Rural Villa Sanctuary Architecture">
+            <div class="masonry-overlay">
+              <span class="category font-mono">MAIN SANCTUARY VILLA</span>
+              <h4 class="font-serif">The Rural Heritage Architecture</h4>
+              <i data-lucide="maximize-2" class="zoom-ico"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frame 2 -->
+        <div class="masonry-item item-tall scroll-reveal-child" data-image-url="https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828876.jpg?k=e239e6a1201f7bc3c0f9c6c9e0f1631b01f9cf7beb4889024957706cd99dc695&o=">
+          <div class="masonry-img-wrapper">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828876.jpg?k=e239e6a1201f7bc3c0f9c6c9e0f1631b01f9cf7beb4889024957706cd99dc695&o=" alt="Stone Fireplace Lounge">
+            <div class="masonry-overlay">
+              <span class="category font-mono">GARDEN LOBBY</span>
+              <h4 class="font-serif">Earthy Fireplace Gatherings</h4>
+              <i data-lucide="maximize-2" class="zoom-ico"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frame 3 -->
+        <div class="masonry-item scroll-reveal-child" data-image-url="https://cf.bstatic.com/xdata/images/hotel/max1024x768/609578698.jpg?k=78ed9a197f8ae4d4a8014a48650d39e366ec6a7de0bb9283ffdc59c1ac6b2e9f&o=">
+          <div class="masonry-img-wrapper">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/609578698.jpg?k=78ed9a197f8ae4d4a8014a48650d39e366ec6a7de0bb9283ffdc59c1ac6b2e9f&o=" alt="Orchard Garden Suite Bedroom">
+            <div class="masonry-overlay">
+              <span class="category font-mono">PRIVATE ACCOMMODATIONS</span>
+              <h4 class="font-serif">The Sunlit Bed Shala</h4>
+              <i data-lucide="maximize-2" class="zoom-ico"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frame 4 -->
+        <div class="masonry-item scroll-reveal-child" data-image-url="https://cf.bstatic.com/xdata/images/hotel/max1024x768/609578691.jpg?k=0bcb768af8cd614da1753a26203a382bfd59f35fb80880a1031201873fd9586b&o=">
+          <div class="masonry-img-wrapper">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/609578691.jpg?k=0bcb768af8cd614da1753a26203a382bfd59f35fb80880a1031201873fd9586b&o=" alt="Dusk View Garden Deck">
+            <div class="masonry-overlay">
+              <span class="category font-mono">COMMON SANCTUARY</span>
+              <h4 class="font-serif">Scenic Dusk Lounge Patios</h4>
+              <i data-lucide="maximize-2" class="zoom-ico"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frame 5 -->
+        <div class="masonry-item scroll-reveal-child" data-image-url="https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070223.jpg?k=e0450f47b7d67595a017e631eaa8abc296eb254e3e6f9c0c757794bc65106049&o=">
+          <div class="masonry-img-wrapper">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070223.jpg?k=e0450f47b7d67595a017e631eaa8abc296eb254e3e6f9c0c757794bc65106049&o=" alt="Rustic Wooden Cabin Room">
+            <div class="masonry-overlay">
+              <span class="category font-mono">SACRED SUITES</span>
+              <h4 class="font-serif">Heritage Loft Sanctuaries</h4>
+              <i data-lucide="maximize-2" class="zoom-ico"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frame 6 -->
+        <div class="masonry-item scroll-reveal-child" data-image-url="https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070226.jpg?k=c72c9c785a95721faa4694d9145270c1980981d07a13c005ed165bee6973f262&o=">
+          <div class="masonry-img-wrapper">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070226.jpg?k=c72c9c785a95721faa4694d9145270c1980981d07a13c005ed165bee6973f262&o=" alt="Premium Community Cabin Bedroom">
+            <div class="masonry-overlay">
+              <span class="category font-mono">COMM COMMUNITY LIVING</span>
+              <h4 class="font-serif">Handcrafted Wooden Dorm Cradles</h4>
+              <i data-lucide="maximize-2" class="zoom-ico"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frame 7 -->
+        <div class="masonry-item item-wide scroll-reveal-child" data-image-url="https://cf.bstatic.com/xdata/images/hotel/max1024x768/694887796.jpg?k=ed383914311f82a8d704bb998528312784c256a37d65301ba2c988a2d6adf88b&o=">
+          <div class="masonry-img-wrapper">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/694887796.jpg?k=ed383914311f82a8d704bb998528312784c256a37d65301ba2c988a2d6adf88b&o=" alt="Traditional Romantic Lantern Restaurant">
+            <div class="masonry-overlay">
+              <span class="category font-mono">DINING SHALA</span>
+              <h4 class="font-serif">The Warm Romantic Lantern Glows</h4>
+              <i data-lucide="maximize-2" class="zoom-ico"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Lightbox Structure (Interactive Luxury Element) -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">&times;</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous Image"><i data-lucide="chevron-left"></i></button>
+    <div class="lightbox-content">
+      <img src="" id="lightbox-img" alt="Enlarged retreat venue view">
+      <div class="lightbox-caption font-serif" id="lightbox-caption">Retreat View</div>
+    </div>
+    <button class="lightbox-nav next" id="lightbox-next" aria-label="Next Image"><i data-lucide="chevron-right"></i></button>
+  </div>
+
+  <!-- Section 8: Testimonials (Luxury Slider Carousel) -->
+  <section class="testimonials-section scroll-reveal">
+    <div class="wrapper">
+      <div class="center-header">
+        <div class="section-tag font-mono">GUEST DIALOGUES</div>
+        <h2 class="section-title font-serif">Voices of the Silent</h2>
+      </div>
+
+      <div class="testimonial-slider-container">
+        <div class="testimonial-slides">
+          
+          <!-- Critique 1 -->
+          <div class="testimonial-slide active">
+            <div class="quote-mark font-serif">“</div>
+            <p class="quote-text font-serif">
+              HostelExp is an absolute masterpiece in Auroville. The balance of rustling forest gardens, modern room comforts, and romantic fireside dining nights with other slow-travelers felt incredibly deep and restoring. The yoga teachers here are world-class.
+            </p>
+            <div class="quote-author font-mono">
+              <strong>ADRIEN GERARD</strong>
+              <span>Paris, France / Slow Traveler</span>
+            </div>
+          </div>
+
+          <!-- Critique 2 -->
+          <div class="testimonial-slide">
+            <div class="quote-mark font-serif">“</div>
+            <p class="quote-text font-serif">
+              Finding a sanctuary like HostelExp on Auroville Road was a blessing for my remote work phase. The fiber WiFi was incredibly fast, the shared kitchen design felt incredibly rich, and brewing coffee with views of red sandalwood soils in the morning was pure magic.
+            </p>
+            <div class="quote-author font-mono">
+              <strong>MEERA IYER</strong>
+              <span>Bangalore, India / Creative Nomad</span>
+            </div>
+          </div>
+
+          <!-- Critique 3 -->
+          <div class="testimonial-slide">
+            <div class="quote-mark font-serif">“</div>
+            <p class="quote-text font-serif">
+              The romantic atmosphere of their Indian restaurant was stunning. Lanterns overhead, cold monsoon breezes in the garden, and slow-fried heritage spices. If you want to create your own authentic retreat, look no further than this beautiful villa.
+            </p>
+            <div class="quote-author font-mono">
+              <strong>DR. JAN SCHMIDT</strong>
+              <span>Munich, Germany / Yoga Ethusiast</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn prev" id="test-prev-btn" aria-label="Previous testimonial"><i data-lucide="arrow-left"></i></button>
+          <div class="slider-dots" id="slider-dots-group">
+            <!-- Programmatically injected -->
+          </div>
+          <button class="slider-btn next" id="test-next-btn" aria-label="Next testimonial"><i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: The Destination & Geography Experience -->
+  <section class="destination-section scroll-reveal" id="location">
+    <div class="wrapper grid-2">
+      
+      <div class="destination-text">
+        <div class="section-tag font-mono">LOCAL GEOGRAPHY</div>
+        <h2 class="section-title font-serif">Venture Into <br><span class="gold-italic">The Sacred District</span></h2>
+        <p class="lead font-sans">Auroville Road, 605101 Auroville, India</p>
+        
+        <p class="desc font-sans">
+          Positioned thoughtfully along Auroville Road, HostelExp offers deep, serene rural isolation while keeping you connected to Pondicherry's majestic French heritage and historical shrines.
+        </p>
+
+        <!-- Dynamic Destination Attractions Grid -->
+        <div class="attractions-timeline-container font-mono">
+          
+          <div class="attraction-node">
+            <span class="distance">9 km</span>
+            <div class="node-details">
+              <strong>Puducherry Airport</strong>
+              <p class="font-sans">Fast, seamless airport transitions via our dedicated private shuttle service.</p>
+            </div>
+          </div>
+
+          <div class="attraction-node">
+            <span class="distance">10 km</span>
+            <div class="node-details">
+              <strong>Sri Aurobindo Ashram</strong>
+              <p class="font-sans">The historic heart of Pondicherry's meditation teachings and silent chambers.</p>
+            </div>
+          </div>
+
+          <div class="attraction-node">
+            <span class="distance">10 km</span>
+            <div class="node-details">
+              <strong>Manakula Vinayagar Temple</strong>
+              <p class="font-sans">Historic, breathtaking temple complex dedicated to Lord Ganesha.</p>
+            </div>
+          </div>
+
+          <div class="attraction-node">
+            <span class="distance">10 km</span>
+            <div class="node-details">
+              <strong>Pondicherry Museum</strong>
+              <p class="font-sans">Explore dynamic terracotta antiquities and French colonial legacies.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="destination-map-container">
+        <!-- Interactive Styled CSS Aesthetic Map Presentation (Avoid Raw Unstyled Map Frames) -->
+        <div class="custom-aesthetic-map">
+          <div class="map-grid-bg"></div>
+          
+          <div class="map-connection-line"></div>
+          
+          <!-- Map spots -->
+          <div class="map-marker hostel active" style="top: 40%; left: 35%;">
+            <div class="marker-pulse"></div>
+            <div class="marker-box font-mono">
+              <strong>HostelExp Auroville</strong>
+              <span>Our Sacred Grounds</span>
+            </div>
+          </div>
+
+          <div class="map-marker ashram" style="top:75%; left: 70%;">
+            <div class="marker-dot"></div>
+            <div class="marker-box min font-mono">
+              <strong>Sri Aurobindo Ashram</strong>
+              <span>10 km away</span>
+            </div>
+          </div>
+
+          <div class="map-marker airport" style="top: 20%; left: 75%;">
+            <div class="marker-dot"></div>
+            <div class="marker-box min font-mono">
+              <strong>Puducherry Airport</strong>
+              <span>9 km away</span>
+            </div>
+          </div>
+
+          <div class="map-marker museum" style="top: 85%; left: 55%;">
+            <div class="marker-dot"></div>
+            <div class="marker-box min font-mono">
+              <strong>Pondicherry Museum</strong>
+              <span>10 km away</span>
+            </div>
+          </div>
+
+          <div class="map-coords font-mono">COORD: 11.986° N, 79.809° E</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 10: High-End Reserve Call-to-Action Shala -->
+  <section class="cta-booking-section scroll-reveal">
+    <div class="cta-bg-wrapper" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/871070223.jpg?k=e0450f47b7d67595a017e631eaa8abc296eb254e3e6f9c0c757794bc65106049&o=');"></div>
+    <div class="cta-gradient-overlay"></div>
+    
+    <div class="wrapper cta-contents">
+      <div class="section-tag font-mono text-gold">SANCTUARY RESERVATION</div>
+      <h2 class="font-serif">Begin Your Journey <br>to Inward Silence</h2>
+      <p class="font-sans">
+        Select your tranquil suite, curate your personal wellness itinerary, and steps into organic rural luxury today.
+      </p>
+      
+      <div class="cta-actions">
+        <button class="btn btn-primary font-mono btn-massive" id="trigger-reserve-modal-cta">
+          <span>Book Your Sanctuary Cradle Now</span>
+          <i data-lucide="calendar"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Luxury Checkout & Reservation Modal -->
+  <div class="reserve-modal" id="reserve-modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-window">
+      
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      
+      <div class="modal-left-visual" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/723828867.jpg?k=8c6d30f5cc6b050695bc374437860390972296a7105998cec419749ab70540a3&o=Property');">
+        <div class="visual-filter"></div>
+        <div class="visual-text">
+          <span class="badge font-mono">AUROVILLE</span>
+          <h3 class="font-serif">My Retreat Confirmation</h3>
+          <p class="font-sans">Handcrafted slow stays in harmony with nature.</p>
+        </div>
+      </div>
+
+      <div class="modal-right-form">
+        <h3 class="form-title font-serif">Reserve Your Sanctuary</h3>
+        <p class="form-sub font-mono">ESTIMATE YOUR RETREAT RATE</p>
+
+        <form class="luxury-form" id="booking-calculator-form">
+          
+          <div class="form-field">
+            <label class="form-label font-mono" for="book-room">SELECT SANCTUARY SUITE</label>
+            <div class="select-wrapper">
+              <select id="book-room" required class="font-sans">
+                <option value="4200" data-name="Orchard Garden Sanctuary">Orchard Garden Sanctuary (₹4,200/night)</option>
+                <option value="5500" data-name="Rural Heritage Retreat Loft">Rural Heritage Retreat Loft (₹5,500/night)</option>
+                <option value="1500" data-name="Collective Mindfulness Bunk Cradle">Collective Mindfulness Bunk Cradle (₹1,500/night)</option>
+              </select>
+              <i data-lucide="chevron-down" class="select-arrow"></i>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label class="form-label font-mono" for="book-in">CHECK-IN DATE</label>
+              <input type="date" id="book-in" required class="font-mono">
+            </div>
+
+            <div class="form-field">
+              <label class="form-label font-mono" for="book-out">CHECK-OUT DATE</label>
+              <input type="date" id="book-out" required class="font-mono">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label class="form-label font-mono" for="book-guests">TOTAL GUESTS</label>
+              <div class="select-wrapper">
+                <select id="book-guests" class="font-mono">
+                  <option value="1">1 Nomad</option>
+                  <option value="2">2 Nomads</option>
+                  <option value="3">3 Nomads</option>
+                </select>
+                <i data-lucide="chevron-down" class="select-arrow"></i>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label font-mono" for="shuttle-opts">AIRPORT SHUTTLE</label>
+              <div class="select-wrapper">
+                <select id="shuttle-opts" class="font-mono">
+                  <option value="0">No, self transit</option>
+                  <option value="1200">Yes, private cab (₹1,200)</option>
+                </select>
+                <i data-lucide="chevron-down" class="select-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live dynamic calculation output -->
+          <div class="live-pricing-panel font-mono">
+            <div class="price-row">
+              <span>Sanctuary rate:</span>
+              <span id="calc-room-total">₹0</span>
+            </div>
+            <div class="price-row">
+              <span>Specialized shales:</span>
+              <span id="calc-shuttle-total">₹0</span>
+            </div>
+            <div class="price-row total">
+              <strong>Estimated Total:</strong>
+              <strong id="calc-grand-total" class="text-gold">₹0</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary font-mono w-full" id="booking-submit-btn">
+            <span>Commit Sanctuary Booking</span>
+            <i data-lucide="sparkles"></i>
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Elegant Overlay -->
+  <div class="success-screen-overlay" id="success-screen">
+    <div class="success-screen-inner">
+      <div class="success-symbol">
+        <svg viewBox="0 0 50 50" class="draw-check">
+          <circle cx="25" cy="25" r="23" fill="none" class="check-circle"></circle>
+          <path d="M15 25 L22 32 L35 17" fill="none" class="check-line"></path>
+        </svg>
+      </div>
+      
+      <h3 class="font-serif success-title">Sanctuary Commited</h3>
+      <p class="font-sans success-desc">
+        Your rural retreat booking is officially structured. An organic confirmation voucher and personalized itinerary has been packed and scheduled.
+      </p>
+
+      <div class="success-receipt font-mono">
+        <div class="r-row"><span>CONFIRMATION ID:</span> <strong class="text-gold" id="receipt-id">HX-8293-A</strong></div>
+        <div class="r-row"><span>SANCTUARY:</span> <span id="receipt-room">Garden Suite</span></div>
+        <div class="r-row"><span>DAYS OF RETREAT:</span> <span id="receipt-days">3 Nights</span></div>
+        <div class="r-row"><span>TOTAL AMOUNT:</span> <strong class="text-gold" id="receipt-total">₹13,800</strong></div>
+      </div>
+
+      <button class="btn btn-primary font-mono" id="success-screen-close">
+        <span>Awake back to Sanctuary</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Luxury Page Footer -->
+  <footer class="luxury-footer">
+    <div class="wrapper footer-grid font-sans">
+      
+      <div class="footer-brand-column">
+        <div class="footer-logo">
+          <span class="font-serif">HostelExp</span>
+          <span class="sub font-mono">AUROVILLE</span>
+        </div>
+        <p class="brand-essay">
+          A bespoke rural experience sanctuary integrated carefully along Auroville Road. Restore, reflect, and create your organic days in mindful community.
+        </p>
+        <div class="brand-socials">
+          <a href="#" aria-label="Auroville Retreat Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="Auroville Retreat Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" aria-label="Auroville Retreat Twitter"><i data-lucide="twitter"></i></a>
+          <a href="#" aria-label="Auroville Retreat Youtube"><i data-lucide="youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links-column">
+        <h4 class="footer-hdr font-mono">RETEAT DESTINATIONS</h4>
+        <ul class="footer-links-list">
+          <li><a href="#experience">The Experience</a></li>
+          <li><a href="#sanctuaries">Our Sanctuaries</a></li>
+          <li><a href="#dining">Bistro Dining</a></li>
+          <li><a href="#itinerary">Wellness Planner</a></li>
+          <li><a href="#gallery">Villa Aesthetics</a></li>
+          <li><a href="#location">The Sacred Geography</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contacts-column">
+        <h4 class="footer-hdr font-mono">CONTACT OFFICE</h4>
+        <ul class="contacts-list font-mono">
+          <li>
+            <i data-lucide="map-pin"></i>
+            <span>Auroville Road, 605101 Auroville, Puducherry Boundary, India</span>
+          </li>
+          <li>
+            <i data-lucide="phone"></i>
+            <span>+91 413 294 8831</span>
+          </li>
+          <li>
+            <i data-lucide="mail"></i>
+            <span>sanctuary@hostelexp-auroville.com</span>
+          </li>
+          <li>
+            <i data-lucide="clock"></i>
+            <span>Desk: 24h Responsive Concierge</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- High-End Newsletter Shala with Success Interaction -->
+      <div class="footer-newsletter-column">
+        <h4 class="footer-hdr font-mono">RESONANCE NEWSLETTERS</h4>
+        <p class="news-pitch font-sans">Receive spiritual retreat updates, yoga guides, and traditional culinary stories from Pondicherry.</p>
+        
+        <form class="newsletter-form" id="newsletter-form">
+          <div class="input-line">
+            <input type="email" placeholder="Enter your sacred email" required class="news-input font-mono" id="news-email-input">
+            <button type="submit" class="news-submit-btn" aria-label="Submit email"><i data-lucide="send"></i></button>
+          </div>
+          <div class="news-success font-mono" id="news-success-message">Welcome to our community of silence &bull; Resonance Sent</div>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-sub-bar font-mono">
+      <div class="wrapper flex-sub">
+        <span>© 2026 HostelExp, Auroville. A Rural Retreat Experience.</span>
+        <div class="sub-terms">
+          <a href="#">SACRED CODE</a>
+          <a href="#">SILENCE CHARTER</a>
+          <a href="#">ECO-COMMITMENT</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js" type="module"></script>
+</body>
+</html>

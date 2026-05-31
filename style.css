@@ -1,0 +1,2995 @@
+/* ==========================================================================
+   HostelExp Auroville — Luxury Rural Retreat Style Sheet
+   ========================================================================== */
+
+/* Universal Palette & Theme variables */
+:root {
+  --bg-primary: #0a0a08;      /* Immersive deep golden grey/black */
+  --bg-secondary: #0c0c0a;    /* Slightly lighter deep charcoal slate */
+  --bg-tertiary: #12120e;     /* Subtly textured background matte */
+  --gold: #c5a059;            /* Genuine antique brass gold */
+  --gold-saturated: #c5a059;  /* Genuine antique brass gold */
+  --gold-glow: rgba(197, 160, 89, 0.25);
+  --gold-faint: rgba(197, 160, 89, 0.06);
+  
+  --text-primary: #f4f1ea;    /* Pure warm alabaster ivory */
+  --text-secondary: rgba(244, 241, 234, 0.65); /* Elegant warm sand grey */
+  --text-dark: #0a0a08;
+  
+  --border-color: rgba(244, 241, 234, 0.08); /* Sophisticated thin border line */
+  --border-glow: rgba(197, 160, 89, 0.35);
+  
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Outfit", "Inter", sans-serif;
+  --font-mono: "Space Grotesk", "JetBrains Mono", monospace;
+  
+  --transition-fast: 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-slow: 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+  --transition-ultra: 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+/* Base Layout resets & scroll smoothness */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border: 2px solid var(--bg-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-saturated);
+}
+
+/* Standard Wrapper & Structural Constraints */
+.wrapper {
+  width: 90%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Grid helper utilities */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 80px;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.gap-4 {
+  gap: 40px;
+}
+
+/* Typographical hierarchy with luxury alignment */
+.font-serif { font-family: var(--font-serif); }
+.font-sans { font-family: var(--font-sans); }
+.font-mono { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.gold-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold);
+}
+
+.text-gold {
+  color: var(--gold) !important;
+}
+
+/* Section Header Formats */
+.section-tag {
+  color: var(--gold-saturated);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.section-tag::before {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 1px;
+  background-color: var(--gold-saturated);
+}
+
+.section-title {
+  color: var(--text-primary);
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 30px;
+}
+
+.center-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 75px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.center-header .section-tag::before {
+  display: none;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+/* Main Luxury Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border-radius: 0;
+  font-weight: 500;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  outline: none;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background-color: var(--gold);
+  color: var(--text-dark);
+  border: 1px solid var(--gold);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 15px var(--gold-glow);
+}
+
+.btn-secondary {
+  background-color: rgba(197, 160, 89, 0.05);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background-color: rgba(197, 160, 89, 0.12);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--text-dark);
+  background-color: var(--gold);
+}
+
+.btn-massive {
+  padding: 24px 44px;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   1. Cinematic Preloader with sacred geometric loop
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  background-color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+.preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-content {
+  text-align: center;
+}
+
+.sacred-geometry {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 30px auto;
+}
+
+.geometry-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.geometry-svg .ring {
+  fill: none;
+  stroke: var(--border-color);
+  stroke-width: 1;
+  transform-origin: 50% 50%;
+}
+
+.geometry-svg .ring.inner {
+  stroke: var(--gold);
+  stroke-dasharray: 10 120;
+  animation: spin 10s linear infinite;
+}
+
+.geometry-svg .triangle {
+  fill: none;
+  stroke: var(--border-color);
+  stroke-width: 1;
+  transform-origin: 50% 50%;
+}
+
+.geometry-svg .triangle.gold {
+  stroke: var(--gold-saturated);
+  stroke-width: 1.5;
+  animation: rotateTriangle 14s ease-in-out infinite;
+}
+
+.geometry-svg .triangle.inverted {
+  animation: rotateTriangleInverted 14s ease-in-out infinite;
+}
+
+.preloader-title {
+  color: var(--text-primary);
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.preloader-subtitle {
+  color: var(--gold-saturated);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+.preloader-bar {
+  width: 250px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin: 0 auto;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.preloader-progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bg-tertiary), var(--gold));
+  transition: width 0.1s linear;
+}
+
+/* Animations declarations */
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes rotateTriangle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+}
+
+@keyframes rotateTriangleInverted {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-180deg); }
+}
+
+/* ==========================================================================
+   2. Floating Meditation Sound Engine Container
+   ========================================================================== */
+.sound-toggle-btn {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  background-color: rgba(12, 12, 10, 0.85);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+  padding: 10px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(197, 160, 89, 0.75);
+  transition: all var(--transition-fast);
+}
+
+.sound-toggle-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background-color: var(--bg-tertiary);
+  transform: translateY(-5px);
+}
+
+.sound-toggle-btn .pulse-ring {
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-saturated);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px var(--gold-saturated);
+  animation: pulse-ring-glow 1.8s infinite ease-in-out;
+}
+
+.sound-toggle-btn.muted .pulse-ring {
+  background-color: #888;
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes pulse-ring-glow {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.8); opacity: 0.3; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ==========================================================================
+   3. Glassmorphic Sticky Navigation Header Bar
+   ========================================================================== */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  transition: all var(--transition-slow);
+}
+
+.main-header.scrolled {
+  height: 75px;
+  background-color: rgba(10, 10, 8, 0.92);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.header-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.logo-crest {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crest-svg {
+  width: 100%;
+  height: 100%;
+  animation: infinite-shimmer 20s linear infinite;
+}
+
+@keyframes infinite-shimmer {
+  100% { transform: rotate(360deg); }
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-main {
+  font-size: 1.45rem;
+  letter-spacing: 1px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.logo-sub {
+  font-size: 0.58rem;
+  letter-spacing: 0.32em;
+  color: var(--gold-saturated);
+  margin-top: 4px;
+}
+
+/* Desktop Links Navigation */
+.desktop-nav {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  position: relative;
+  padding: 8px 0;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-fast) ease-out;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Actions group - Reservation button */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-reserve-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 10px 22px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.nav-reserve-btn:hover {
+  background: var(--gold);
+  color: var(--text-dark);
+}
+
+.btn-arrow {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--transition-fast);
+}
+
+.nav-reserve-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Hamburger mobile Menu trigger */
+.mobile-menu-trigger {
+  width: 30px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mobile-menu-trigger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+/* Mobile Drawer Sidebar Styles */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  background-color: var(--bg-secondary);
+  border-left: 1px solid var(--border-color);
+  z-index: 1000;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: right var(--transition-slow);
+}
+
+.mobile-drawer.open {
+  right: 0;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+}
+
+.drawer-title {
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+
+.drawer-close {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 2.2rem;
+  cursor: pointer;
+}
+
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.drawer-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 1.6rem;
+  font-weight: 300;
+  transition: color var(--transition-fast);
+}
+
+.drawer-link:hover {
+  color: var(--gold);
+  padding-left: 10px;
+}
+
+.drawer-footer {
+  border-top: 1px solid var(--border-color);
+  padding-top: 30px;
+}
+
+.drawer-footer p {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  margin-bottom: 20px;
+}
+
+.reserve-drawer-btn {
+  width: 100%;
+  background-color: var(--gold);
+  border: none;
+  padding: 16px;
+  color: var(--text-dark);
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   4. Immersive Hero Section Design (Cinematic zoom crossfade)
+   ========================================================================== */
+.hero-section {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #000;
+  padding: 0;
+}
+
+/* Slideshow layers and scale zoom transitions */
+.hero-slideshow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  z-index: 1;
+  transform: scale(1.08);
+  transition: opacity var(--transition-ultra), transform var(--transition-ultra);
+}
+
+.hero-slide.active {
+  opacity: 0.42;
+  z-index: 2;
+  transform: scale(1);
+}
+
+.hero-filter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  background: radial-gradient(circle, rgba(10,10,8,0.2) 0%, rgba(10,10,8,0.85) 90%);
+}
+
+/* Motion graphic elements integration (Interactive moving organic vectors) */
+.motion-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 16;
+}
+
+.motion-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+}
+
+.motion-path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1px;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawPath 18s linear infinite;
+}
+
+.motion-path.line-1 {
+  stroke-width: 1.5px;
+  animation-duration: 25s;
+}
+
+.motion-path.line-2 {
+  stroke: var(--gold-saturated);
+  animation-duration: 35s;
+  animation-delay: -5s;
+}
+
+@keyframes drawPath {
+  100% { stroke-dashoffset: -1000; }
+}
+
+/* Hero Content Typography Layers */
+.hero-content {
+  position: relative;
+  z-index: 20;
+  text-align: left;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border-color);
+  background-color: rgba(12, 12, 10, 0.45);
+  backdrop-filter: blur(5px);
+  padding: 8px 16px;
+  margin-bottom: 30px;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--gold-saturated);
+}
+
+.hero-heading {
+  color: var(--text-primary);
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  margin-bottom: 35px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 300;
+  max-width: 650px;
+  line-height: 1.6;
+  margin-bottom: 45px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 20px;
+}
+
+/* Hero Carousel dots navigation vertical positioning */
+.hero-dot-indicators {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 30;
+}
+
+.hero-dot {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all var(--transition-fast);
+}
+
+.hero-dot::after {
+  content: "";
+  display: block;
+  width: 15px;
+  height: 1px;
+  background-color: rgba(255,255,255,0.3);
+  transition: all var(--transition-fast);
+}
+
+.hero-dot.active {
+  color: var(--gold);
+}
+
+.hero-dot.active::after {
+  width: 40px;
+  background-color: var(--gold);
+}
+
+/* Hero mouse bottom scroll animation */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 5%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.2em;
+}
+
+.wheel-icon {
+  width: 18px;
+  height: 30px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  position: relative;
+}
+
+.wheel-ball {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--gold);
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  animation: wheelScroll 1.6s infinite ease-in-out;
+}
+
+@keyframes wheelScroll {
+  0% { top: 6px; opacity: 1; }
+  80% { top: 20px; opacity: 0; }
+  100% { top: 6px; opacity: 1; }
+}
+
+/* ==========================================================================
+   5. Asymmetric About Experience Section
+   ========================================================================== */
+.about-section {
+  background-color: var(--bg-primary);
+}
+
+.luxury-lead {
+  font-size: 1.65rem;
+  line-height: 1.4;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 35px;
+  border-left: 2px solid var(--border-color);
+  padding-left: 25px;
+}
+
+.narrative p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.scrolling-signature {
+  font-size: 0.7rem;
+  color: var(--gold-saturated);
+  letter-spacing: 0.25em;
+  border-top: 1px solid var(--border-color);
+  padding-top: 25px;
+  margin-top: 35px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Image reveal on scroll with gold overlapping frames */
+.about-image-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-reveal-wrapper {
+  position: relative;
+  width: 85%;
+  aspect-ratio: 4/5;
+}
+
+.image-reveal-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease-out;
+}
+
+.gold-image-frame {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--gold-saturated);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.about-float-badge {
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 20px 30px;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-float-badge .num {
+  font-size: 2.2rem;
+  font-weight: 300;
+}
+
+.about-float-badge .txt {
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   6. Curated Spec Bento Grid
+   ========================================================================== */
+.highlights-section {
+  background-color: var(--bg-secondary);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(280px, auto);
+  gap: 30px;
+}
+
+.bento-item {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all var(--transition-fast);
+}
+
+.bento-item:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold-saturated);
+}
+
+/* Dynamic bento background settings */
+.bento-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform var(--transition-slow);
+}
+
+.bento-item:hover .bento-bg {
+  transform: scale(1.05);
+}
+
+.bento-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(10,10,8,0.95) 10%, rgba(10,10,8,0.1) 100%);
+  z-index: 2;
+}
+
+.bento-content {
+  position: relative;
+  z-index: 5;
+  margin-top: auto;
+}
+
+.bento-num {
+  font-size: 0.72rem;
+  color: var(--gold-saturated);
+  display: block;
+  margin-bottom: 15px;
+}
+
+.bento-content h3 {
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.bento-content p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Specific item alignments */
+.main-item {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.horizontal-item {
+  grid-column: span 2;
+}
+
+.horizontal-item .bento-content {
+  width: 75%;
+}
+
+.icon-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.icon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.highlight-icon {
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+}
+
+.highlight-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.icon-item h3 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+}
+
+.icon-item p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Specifications list box inside grid */
+.spec-item .specs-list {
+  list-style: none;
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.spec-item h3 {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.specs-list li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.specs-list li svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-saturated);
+}
+
+/* ==========================================================================
+   7. Sanctuaries Accommodations Cards Grid
+   ========================================================================== */
+.sanctuaries-section {
+  background-color: var(--bg-primary);
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.room-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.room-image-frame {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+.room-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.room-card:hover .room-image-frame img {
+  transform: scale(1.06);
+}
+
+.room-price {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: var(--bg-secondary);
+  border-top-left-radius: 0;
+  border-left: 1px solid var(--border-color);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 12px 20px;
+  font-size: 0.75rem;
+}
+
+.room-price span {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--gold);
+}
+
+.room-details {
+  padding: 35px;
+}
+
+.room-meta {
+  font-size: 0.68rem;
+  color: var(--gold-saturated);
+  margin-bottom: 12px;
+}
+
+.room-title {
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin-bottom: 15px;
+}
+
+.room-short {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.room-amenities {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  margin-bottom: 30px;
+}
+
+.room-amenities span {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.room-amenities svg {
+  width: 12px;
+  height: 12px;
+  color: var(--gold);
+}
+
+.room-card .btn-outline {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   8. Sacred Itinerary Interactive Retreat Builder
+   ========================================================================== */
+.planner-section {
+  background-color: var(--bg-secondary);
+}
+
+.planner-intro-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-lead {
+  font-size: 1.45rem;
+  line-height: 1.4;
+  font-weight: 300;
+  color: var(--gold);
+  margin: 20px 0;
+}
+
+.planner-intro-panel .desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.planner-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.option-header {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  margin-bottom: 10px;
+}
+
+/* Custom design for Checkbox tags of Experience vibes */
+.vibes-checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 18px 24px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.vibes-checkbox-container:hover {
+  border-color: var(--gold);
+  transform: translateX(5px);
+}
+
+.vibes-checkbox-container input {
+  display: none;
+}
+
+/* Custom Checkmark vector box */
+.custom-checkmark {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border-color);
+  display: inline-block;
+  position: relative;
+  margin-top: 2px;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.vibes-checkbox-container input:checked + .custom-checkmark {
+  background-color: var(--gold-saturated);
+  border-color: var(--gold-saturated);
+}
+
+.vibes-checkbox-container input:checked + .custom-checkmark::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--text-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.vibe-txt {
+  display: flex;
+  flex-direction: column;
+}
+
+.vibe-txt strong {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.vibe-txt span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.vibes-checkbox-container input:checked ~ .vibe-txt strong {
+  color: var(--gold);
+}
+
+/* Itinerary presentation sheet aesthetics */
+.planner-timeline-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-paper {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+/* Gold bracket notch indicators */
+.timeline-paper::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  bottom: 15px;
+  right: 15px;
+  border: 1px dashed rgba(197, 160, 89, 0.1);
+  pointer-events: none;
+}
+
+.timeline-header {
+  text-align: center;
+  padding: 45px 35px 25px 35px;
+  position: relative;
+}
+
+.timeline-badge {
+  display: inline-block;
+  border: 1px solid var(--gold-saturated);
+  color: var(--gold-saturated);
+  padding: 4px 10px;
+  font-size: 0.58rem;
+  margin-bottom: 15px;
+}
+
+.timeline-header h3 {
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.timeline-header p {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.timeline-flow {
+  padding: 10px 45px 35px 45px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.timeline-flow::before {
+  content: "";
+  position: absolute;
+  left: 55px;
+  top: 15px;
+  bottom: 15px;
+  width: 1px;
+  background-color: var(--border-color);
+}
+
+.timeline-item {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  align-items: flex-start;
+  animation: item-grow 0.4s ease-out both;
+}
+
+@keyframes item-grow {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.timeline-time {
+  width: 50px;
+  font-weight: 500;
+  color: var(--gold);
+  font-size: 0.72rem;
+  flex-shrink: 0;
+  text-align: right;
+  padding-top: 3px;
+}
+
+.timeline-dot {
+  width: 9px;
+  height: 9px;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--gold-saturated);
+  border-radius: 50%;
+  position: absolute;
+  left: 51px;
+  top: 6px;
+  z-index: 5;
+}
+
+.timeline-body {
+  padding-left: 10px;
+}
+
+.timeline-body h4 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.timeline-body p {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.timeline-footer {
+  padding: 25px 45px 45px 45px;
+  z-index: 10;
+  position: relative;
+}
+
+/* ==========================================================================
+   9. Dining Section & Interactive Menu card Tabs
+   ========================================================================== */
+.dining-section {
+  background-color: var(--bg-primary);
+}
+
+.shala-collage {
+  position: relative;
+  width: 90%;
+  aspect-ratio: 1/1;
+}
+
+.shala-img-1 {
+  width: 75%;
+  height: 75%;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.shala-img-2 {
+  width: 60%;
+  height: 60%;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.dining-experience-hours {
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 20px 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.dining-experience-hours span {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-saturated);
+}
+
+.dining-experience-hours strong {
+  margin-top: 6px;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.lead-text {
+  font-size: 1.5rem;
+  color: var(--gold);
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.dining-text-shala .desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+/* Interactive Menu switcher styling */
+.culinary-menu-container {
+  border-top: 1px solid var(--border-color);
+  padding-top: 30px;
+}
+
+.menu-tabs {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 10px;
+}
+
+.menu-tab-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding-bottom: 5px;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.menu-tab-btn.active, .menu-tab-btn:hover {
+  color: var(--gold);
+}
+
+.menu-tab-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--gold);
+}
+
+.menu-items-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.menu-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  animation: item-grow 0.3s ease-out;
+}
+
+.recipe-info {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+}
+
+.recipe-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.recipe-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.recipe-price {
+  font-weight: 500;
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   10. Atmospheric Retreat Vibe Index Gauge
+   ========================================================================== */
+.vibe-index-section {
+  background-color: var(--bg-secondary);
+  padding: 80px 0;
+}
+
+.vibe-index-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 60px;
+  position: relative;
+}
+
+.vibe-index-card::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  bottom: 10px;
+  right: 10px;
+  border: 1px solid rgba(197, 160, 89, 0.04);
+  pointer-events: none;
+}
+
+.vibe-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 50px auto;
+}
+
+.vibe-header h3 {
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--text-primary);
+  margin: 8px 0;
+}
+
+.vibe-header p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.vibe-tag {
+  color: var(--gold-saturated);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+}
+
+.vibe-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+
+.vibe-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--gold);
+  stroke-width: 1.25;
+  margin-bottom: 20px;
+}
+
+.stat-icon.pulse-gold {
+  animation: pulse-ring-glow 3s infinite ease-in-out;
+}
+
+.stat-icon.pulse-sun {
+  animation: spin 20s linear infinite;
+}
+
+.vibe-stat .label {
+  font-size: 0.58rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+}
+
+.vibe-stat .value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.vibe-stat .hint {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0px;
+}
+
+/* ==========================================================================
+   11. Elegant Asymmetric Masonry Gallery Experience & Lightbox
+   ========================================================================== */
+.gallery-section {
+  background-color: var(--bg-primary);
+}
+
+.masonry-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: dense;
+  gap: 30px;
+}
+
+.masonry-item {
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  aspect-ratio: 1.25/1;
+}
+
+.item-wide {
+  grid-column: span 2;
+  aspect-ratio: 2/1;
+}
+
+.item-tall {
+  grid-row: span 2;
+  aspect-ratio: 1/1.5;
+}
+
+.masonry-img-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.masonry-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.masonry-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Masonry caption overlay on hover */
+.masonry-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(10,10,8,0.92) 5%, rgba(10,10,8,0.1) 100%);
+  opacity: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  transition: opacity var(--transition-fast) ease;
+}
+
+.masonry-item:hover .masonry-overlay {
+  opacity: 1;
+}
+
+.masonry-overlay .category {
+  font-size: 0.58rem;
+  color: var(--gold-saturated);
+  letter-spacing: 0.22em;
+  margin-bottom: 8px;
+}
+
+.masonry-overlay h4 {
+  font-size: 1.6rem;
+  color: #fff;
+  font-weight: 300;
+}
+
+.zoom-ico {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  color: var(--gold);
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all var(--transition-fast);
+}
+
+.masonry-item:hover .zoom-ico {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Custom Image Lightbox Frame */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(6,6,5,0.98);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--transition-fast);
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 3rem;
+  cursor: pointer;
+  z-index: 110;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--gold);
+  cursor: pointer;
+  padding: 20px;
+  z-index: 110;
+  transition: color var(--transition-fast);
+}
+
+.lightbox-nav:hover {
+  color: #fff;
+}
+
+.lightbox-nav.prev { left: 40px; }
+.lightbox-nav.next { right: 40px; }
+
+.lightbox-nav svg {
+  width: 32px;
+  height: 32px;
+}
+
+.lightbox-content {
+  max-width: 80%;
+  max-height: 80%;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-img-loading {
+  animation: rotateTriangle 1.5s linear infinite;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border: 1px solid var(--border-color);
+  animation: item-grow 0.4s ease-out;
+}
+
+.lightbox-caption {
+  margin-top: 25px;
+  color: var(--gold);
+  font-size: 1.4rem;
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   12. Guest Dialogues Testimonials Slider
+   ========================================================================== */
+.testimonials-section {
+  background-color: var(--bg-secondary);
+}
+
+.testimonial-slider-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.testimonial-slides {
+  position: relative;
+  min-height: 250px;
+}
+
+.testimonial-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  transition: opacity var(--transition-slow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.testimonial-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  position: relative;
+}
+
+.quote-mark {
+  font-size: 5rem;
+  color: var(--gold-faint);
+  line-height: 0.1;
+  display: block;
+}
+
+.quote-text {
+  font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin-bottom: 30px;
+}
+
+.quote-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.quote-author strong {
+  font-size: 0.8rem;
+  color: var(--gold-saturated);
+  letter-spacing: 0.2em;
+}
+
+.quote-author span {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+/* slider navigations */
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.slider-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.slider-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background-color: var(--bg-tertiary);
+}
+
+.slider-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.slider-dots {
+  display: flex;
+  gap: 12px;
+}
+
+.slider-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--border-color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.slider-dot.active {
+  background-color: var(--gold);
+  transform: scale(1.4);
+}
+
+/* ==========================================================================
+   13. Location Grid, Attractions, Elegant Styled Canvas Map
+   ========================================================================== */
+.destination-section {
+  background-color: var(--bg-primary);
+}
+
+.destination-text .lead {
+  font-size: 1.35rem;
+  font-family: var(--font-serif);
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.destination-text .desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+/* Attractions List flow layout */
+.attractions-timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.attraction-node {
+  display: flex;
+  gap: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.attraction-node:last-child {
+  border-bottom: none;
+}
+
+.attraction-node .distance {
+  color: var(--gold-saturated);
+  font-size: 1.1rem;
+  font-weight: 600;
+  width: 60px;
+  flex-shrink: 0;
+  padding-top: 3px;
+}
+
+.node-details strong {
+  font-size: 0.82rem;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+}
+
+.node-details p {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0px;
+}
+
+/* Custom styled dashboard map design */
+.destination-map-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-aesthetic-map {
+  width: 100%;
+  aspect-ratio: 1.1/1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.map-grid-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(197, 160, 89, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(197, 160, 89, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* abstract connector connections lines */
+.map-connection-line {
+  position: absolute;
+  top: 40%;
+  left: 35%;
+  width: 45%;
+  height: 35%;
+  border-top: 1px dashed rgba(197,160,89,0.2);
+  border-right: 1px dashed rgba(197,160,89,0.2);
+  border-bottom: 1px dashed rgba(197,160,89,0.2);
+  pointer-events: none;
+}
+
+.map-marker {
+  position: absolute;
+  z-index: 10;
+}
+
+.marker-pulse {
+  width: 14px;
+  height: 14px;
+  background-color: var(--gold-saturated);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--gold-saturated);
+  animation: pulse-ring-glow 1.5s infinite;
+}
+
+.marker-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-secondary);
+  border-radius: 50%;
+}
+
+.marker-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 10px 15px;
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.marker-box strong {
+  font-size: 0.72rem;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.marker-box span {
+  font-size: 0.58rem;
+  color: var(--gold-saturated);
+}
+
+.marker-box.min {
+  padding: 6px 10px;
+  bottom: 15px;
+}
+
+.marker-box.min strong {
+  font-size: 0.65rem;
+  margin-bottom: 0;
+  font-weight: 400;
+}
+
+.marker-box.min span {
+  display: none;
+}
+
+.map-coords {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   14. High-End CTA Banner
+   ========================================================================== */
+.cta-booking-section {
+  padding: 140px 0;
+  text-align: center;
+  background-color: #000;
+}
+
+.cta-bg-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.25;
+  filter: grayscale(40%);
+}
+
+.cta-gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 20%, var(--bg-primary) 100%);
+}
+
+.cta-contents {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-contents h2 {
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: #fff;
+  margin: 20px 0 30px 0;
+}
+
+.cta-contents p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 45px;
+}
+
+/* ==========================================================================
+   15. The Luxurious Reserve Checkout Modal Box
+   ========================================================================== */
+.reserve-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.reserve-modal.open {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(8,8,6,0.92);
+  backdrop-filter: blur(10px);
+}
+
+.modal-window {
+  position: relative;
+  width: 90%;
+  max-width: 950px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 38% 62%;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  animation: item-grow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+}
+
+.modal-close {
+  position: absolute;
+  right: 25px;
+  top: 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 2.2rem;
+  cursor: pointer;
+  z-index: 50;
+  transition: color var(--transition-fast);
+}
+
+.modal-close:hover {
+  color: var(--gold);
+}
+
+/* Modal sidebar graphic panel */
+.modal-left-visual {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+}
+
+.visual-filter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(10,10,8,0.95) 10%, rgba(10,10,8,0.3) 100%);
+}
+
+.visual-text {
+  position: relative;
+  z-index: 5;
+}
+
+.visual-text .badge {
+  color: var(--gold-saturated);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.visual-text h3 {
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.visual-text p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Modal Interactive form styling elements */
+.modal-right-form {
+  padding: 55px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-title {
+  font-size: 2.1rem;
+  font-weight: 300;
+  margin-bottom: 6px;
+}
+
+.form-sub {
+  font-size: 0.65rem;
+  color: var(--gold-saturated);
+  letter-spacing: 0.15em;
+  margin-bottom: 30px;
+}
+
+.luxury-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 0.58rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+}
+
+.form-field input[type="text"],
+.form-field input[type="date"],
+.form-field select {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 14px 18px;
+  color: var(--text-primary);
+  width: 100%;
+  outline: none;
+  font-size: 0.88rem;
+  transition: all var(--transition-fast);
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--gold);
+  background-color: var(--bg-tertiary);
+}
+
+/* Dual split grid */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* Custom select drop arrows wrapper */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  width: 14px;
+  pointer-events: none;
+}
+
+/* Dynamic Live Total calculation sheet */
+.live-pricing-panel {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.price-row.total {
+  border-top: 1px solid var(--border-color);
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   16. Booking Success Overlay screen
+   ========================================================================== */
+.success-screen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100000;
+  background-color: rgba(8,8,6,0.98);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-screen-overlay.visible {
+  display: flex;
+}
+
+.success-screen-inner {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 60px;
+  max-width: 580px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.7);
+  animation: item-grow 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.success-symbol {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 30px auto;
+}
+
+.draw-check {
+  width: 100%;
+  height: 100%;
+}
+
+.check-circle {
+  stroke: var(--gold-saturated);
+  stroke-width: 2;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  animation: drawCircle 0.8s ease-in-out forwards;
+}
+
+.check-line {
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  stroke-linecap: round;
+  animation: drawCheck 0.4s 0.6s ease-in-out forwards;
+}
+
+@keyframes drawCircle {
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes drawCheck {
+  100% { stroke-dashoffset: 0; }
+}
+
+.success-title {
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.success-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.success-receipt {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.r-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.r-row strong {
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   17. Luxury Structured Footer with valid newsletter action
+   ========================================================================== */
+.luxury-footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding-top: 100px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 30% 20% 25% 25%;
+  gap: 50px;
+  padding-bottom: 80px;
+}
+
+/* Brand info card */
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 25px;
+}
+
+.footer-logo span {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.footer-logo .sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-saturated);
+  margin-top: 5px;
+}
+
+.brand-essay {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.brand-socials {
+  display: flex;
+  gap: 15px;
+}
+
+.brand-socials a {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.brand-socials a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background-color: var(--bg-tertiary);
+  transform: translateY(-3px);
+}
+
+.brand-socials a svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Footer Section headers and list layout links */
+.footer-hdr {
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 30px;
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-links-list a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color var(--transition-fast);
+}
+
+.footer-links-list a:hover {
+  color: var(--gold);
+  padding-left: 5px;
+}
+
+/* Contacts layout metrics */
+.contacts-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contacts-list li {
+  display: flex;
+  gap: 14px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.contacts-list li svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-saturated);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Newsletter form inputs with active glows */
+.news-pitch {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-line {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  transition: border-color var(--transition-fast);
+}
+
+.input-line:focus-within {
+  border-color: var(--gold);
+}
+
+.news-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  width: 85%;
+  font-size: 0.82rem;
+}
+
+.news-submit-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.news-submit-btn:hover {
+  color: var(--gold);
+}
+
+.news-submit-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.news-success {
+  font-size: 0.65rem;
+  color: var(--gold-saturated);
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.newsletter-form.signed-up .news-success {
+  opacity: 1;
+  height: auto;
+  margin-top: 10px;
+}
+
+.newsletter-form.signed-up .input-line {
+  display: none;
+}
+
+/* Sub Copyright metrics footer line bar */
+.footer-sub-bar {
+  border-top: 1px solid var(--border-color);
+  padding: 30px 0;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.flex-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sub-terms {
+  display: flex;
+  gap: 25px;
+}
+
+.sub-terms a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.sub-terms a:hover {
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   18. Scroll Reveal Animations Setup Classes
+   ========================================================================== */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-child {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-reveal.revealed .scroll-reveal-child {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger thresholds via child elements */
+.scroll-reveal.revealed .scroll-reveal-child:nth-child(1) { transition-delay: 0.1s; }
+.scroll-reveal.revealed .scroll-reveal-child:nth-child(2) { transition-delay: 0.25s; }
+.scroll-reveal.revealed .scroll-reveal-child:nth-child(3) { transition-delay: 0.4s; }
+.scroll-reveal.revealed .scroll-reveal-child:nth-child(4) { transition-delay: 0.55s; }
+.scroll-reveal.revealed .scroll-reveal-child:nth-child(5) { transition-delay: 0.7s; }
+
+/* Entry anim helper for hero triggers */
+.fade-up-init {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.fade-up-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-actions.fade-up-active {
+  transition-delay: 0.4s;
+}
+
+/* ==========================================================================
+   19. Responsive Media Queries (Mobile, Tablets, Small Screens)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .main-item, .horizontal-item {
+    grid-column: span 2;
+  }
+  
+  .rooms-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .masonry-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .item-wide {
+    grid-column: span 2;
+  }
+  
+  .vibe-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  section {
+    padding: 85px 0;
+  }
+  
+  .main-header {
+    height: 80px;
+  }
+  
+  .desktop-nav {
+    display: none;
+  }
+  
+  .mobile-menu-trigger {
+    display: flex;
+  }
+  
+  .image-reveal-wrapper {
+    width: 100%;
+  }
+  
+  .shala-collage {
+    width: 100%;
+  }
+  
+  .modal-window {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-left-visual {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .main-item, .horizontal-item {
+    grid-column: span 1;
+  }
+  
+  .horizontal-item .bento-content {
+    width: 100%;
+  }
+  
+  .masonry-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .item-wide, .item-tall {
+    grid-column: span 1;
+    grid-row: span 1;
+    aspect-ratio: 1.25/1;
+  }
+  
+  .vibe-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-right-form {
+    padding: 35px;
+  }
+  
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .flex-sub {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .sub-terms {
+    justify-content: center;
+  }
+  
+  .sound-toggle-btn {
+    bottom: 20px;
+    right: 20px;
+    padding: 8px 14px;
+    font-size: 0.7rem;
+  }
+  
+  .sound-text {
+    display: none;
+  }
+}

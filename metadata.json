@@ -1,0 +1,6 @@
+{
+  "name": "HostelExp Auroville",
+  "description": "An immersive, luxury boutique rural retreat experience in Auroville, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
